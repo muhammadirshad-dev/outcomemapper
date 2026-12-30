@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The only address this page may contact is Ollama on your own computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:11434; base-uri 'none'; form-action 'none'">
+  <title>OutcomeMapper: find gaps in learning outcome coverage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>OutcomeMapper</h1>
+    <p class="lead">Which learning outcomes does your assessment really cover? Map each question or lesson and find the gaps.</p>
+    <p class="private">Works offline. Your text is not uploaded or saved.</p>
+
+    <label for="outcomes">Learning outcomes, one per line (add keywords after | to improve matching)</label>
+    <textarea id="outcomes" rows="5"></textarea>
+
+    <label for="items">Questions or lesson activities (numbered, or one per line; marks like [5] are optional)</label>
+    <textarea id="items" rows="9"></textarea>
+
+    <label for="strictness">Matching strictness: lower links more, higher links less</label>
+    <input id="strictness" type="range" min="0.02" max="0.4" step="0.02" value="0.1">
+
+    <p><button id="map" type="button">Map outcomes</button> <button id="example" type="button" class="plain">Try an example</button></p>
+    <p id="status" role="status"></p>
+
+    <section id="report" hidden>
+      <h2>Gaps to review</h2>
+      <ul id="findings"></ul>
+
+      <h2>Coverage</h2>
+      <table><thead><tr><th>Outcome</th><th>Items</th><th id="share">Share</th></tr></thead><tbody id="coverage"></tbody></table>
+
+      <h2>Links</h2>
+      <p>These are suggestions from shared words. Tick or untick to correct them.</p>
+      <ol id="links"></ol>
+
+      <p><button id="csv" type="button">Download matrix (CSV)</button> <button id="print" type="button" class="plain">Print</button></p>
+
+      <details>
+        <summary>Optional: second opinion from a local AI model</summary>
+        <p>Compares meaning, not just words. Needs <a href="https://ollama.com" rel="noreferrer">Ollama</a> and an embedding model on this computer. See the README.</p>
+        <p><button id="connect" type="button">Find my models</button></p>
+        <p><label for="model">Embedding model</label> <select id="model" disabled></select> <button id="ask" type="button" disabled>Compare meaning</button></p>
+        <p id="ai-status" role="status"></p>
+      </details>
+    </section>
+
+    <p class="note">OutcomeMapper helps a reviewer; it does not certify alignment. A shared word does not prove that a question assesses an outcome.</p>
+    <noscript><p>OutcomeMapper needs JavaScript to work.</p></noscript>
+  </main>
+  <script src="map.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
